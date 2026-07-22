@@ -14,6 +14,9 @@
 
 ## Особенности установки Linux на Mac mini 2014
 
+- **Архитектура и образ:** процессор Intel x86-64 → берём **amd64**. Минимальный образ —
+  `debian-13.x-amd64-netinst.iso` (netinst, сетевой установщик). Не DVD и не live — в мастере
+  снимаем десктоп, оставляем «SSH server» + «standard system utilities» = чистый headless.
 - **UEFI, без чипа T2** (T2 появился в 2018+) — Linux ставится штатно, без обхода Secure Boot.
 - **Загрузка с USB:** воткнуть флешку, держать **⌥ Option (Alt)** при включении → выбрать EFI Boot.
 - **Ethernet сразу работает** штатным ядром; Wi-Fi/Bluetooth Broadcom — только с non-free прошивкой,

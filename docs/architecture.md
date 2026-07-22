@@ -5,7 +5,7 @@
 
 ## Стек
 
-- **ОС:** Debian 12 (bookworm) на Mac mini 2014 (референс). Подойдёт любой x86-64 с 2+ ГБ и SSD.
+- **ОС:** Debian 13 (trixie) на Mac mini 2014 (референс); 12 (bookworm) тоже подходит. Любой x86-64 с 2+ ГБ и SSD.
 - **Оркестрация:** Docker + Docker Compose. Каждый сервис — папка в `stacks/` со своим `compose.yaml`.
 - **Обход:** [sing-box](https://sing-box.sagernet.org/) в TUN-режиме — клиентский шлюз на коробке.
 - **DNS/adblock:** AdGuard Home.

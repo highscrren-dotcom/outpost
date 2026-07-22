@@ -11,8 +11,8 @@
 
 ## Решение
 
-База — **Debian 12 (bookworm)** на голом железе, сервисы — в **Docker Compose** (папка на сервис
-в `stacks/`). Никакого Proxmox, LXC, VM. Ubuntu Server 24.04 LTS допустим как альтернатива
+База — **Debian 13 (trixie)** на голом железе (12 bookworm тоже подходит), сервисы — в
+**Docker Compose** (папка на сервис в `stacks/`). Никакого Proxmox, LXC, VM. Ubuntu Server 24.04 LTS допустим как альтернатива
 (то же семейство, рунбуки совместимы), но по умолчанию — Debian (легче, без snap; см.
 [hardware.md](../hardware.md#debian-или-ubuntu-выбор-базы)).
 

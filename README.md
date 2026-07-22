@@ -17,7 +17,7 @@
 - **Нотификации в Telegram** — обход упал/поднялся, сервис, диск, коробка онлайн (bash + systemd, лёгкие).
 - **Роутер OpenWRT** получает ровно одну задачу: гнать выбранных клиентов через коробку. Никакого PassWall.
 
-Обзор и принципы — [docs/architecture.md](docs/architecture.md). Маршрутизация и обход — [docs/network.md](docs/network.md). Почему такие решения — [docs/decisions/](docs/decisions/) (ADR).
+Обзор и принципы — [docs/architecture.md](docs/architecture.md). Маршрутизация и обход — [docs/network.md](docs/network.md). Почему такие решения — [docs/decisions/](docs/decisions/) (ADR). Куда растём (веб-панель, инсталлятор, фазы) — [docs/roadmap.md](docs/roadmap.md).
 
 ## Логика работы
 
@@ -58,6 +58,7 @@
       network.md        — обход: шлюз на коробке + прокси-сеть на роутере
       hardware.md       — Mac mini 2014, Debian vs Ubuntu, адаптация
       decisions/        — ADR (архитектурные решения)
+      roadmap.md        — куда растёт проект (панель, инсталлятор, фазы)
       runbooks/         — пошаговые процедуры 00–06 (+ A: свой VPS)
     stacks/             — docker-compose сервисов
       singbox-gateway/  — шлюз обхода (ядро проекта)
