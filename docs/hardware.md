@@ -19,6 +19,9 @@
   снимаем десктоп, оставляем «SSH server» + «standard system utilities» = чистый headless.
 - **UEFI, без чипа T2** (T2 появился в 2018+) — Linux ставится штатно, без обхода Secure Boot.
 - **Загрузка с USB:** воткнуть флешку, держать **⌥ Option (Alt)** при включении → выбрать EFI Boot.
+- **Флешку писать только в DD-режиме** (Rufus «DD Image mode» или balenaEtcher; пошагово —
+  [рунбук 00](runbooks/00-prerequisites.md#установочная-флешка-debian-делаем-на-windows)):
+  в ISO-режиме прошивка Mac не покажет флешку в менеджере загрузки.
 - **Ethernet сразу работает** штатным ядром; Wi-Fi/Bluetooth Broadcom — только с non-free прошивкой,
   нам не нужны (ставим по проводу).
 - **Fusion Drive:** если попадётся гибрид SSD+HDD — в нашей коробке чистый SSD, вопрос не стоит;

@@ -6,10 +6,12 @@
 
 ## Шаги
 
-1. **Установочная флешка.** Скачать `debian-13.x-amd64-netinst.iso` — минимальный сетевой
-   установщик, **amd64** (Mac mini 2014 = Intel x86-64) — с [debian.org](https://www.debian.org/download),
-   сверить SHA256, записать на USB (на другом ПК: `dd`/Rufus/balenaEtcher). Прошивки включены
-   в официальный образ с Debian 12 — ethernet заводится из коробки.
+1. **Установочная флешка.** Готовится заранее на любом Windows-ПК — пошагово в
+   [рунбуке 00, раздел «Установочная флешка»](00-prerequisites.md#установочная-флешка-debian-делаем-на-windows).
+   Ключевое: образ `debian-13.x-amd64-netinst.iso` (netinst, **amd64** — Mac mini 2014 =
+   Intel x86-64) с [debian.org](https://www.debian.org/download), запись строго в
+   **DD-режиме** (Rufus «DD Image mode» или balenaEtcher). Прошивки включены в
+   официальный образ с Debian 12 — ethernet заводится из коробки.
 2. **Загрузка Mac mini с USB.** Вставить флешку, включить, держать **⌥ Option (Alt)** →
    выбрать **EFI Boot**. Установить Debian на внутренний SSD (`BOX_DISK`). Профиль: SSH-сервер +
    стандартные утилиты, **без** десктоп-окружения (headless).
