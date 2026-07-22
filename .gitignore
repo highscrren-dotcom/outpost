@@ -1,5 +1,6 @@
 # secrets & local state — never commit
 .env
+telegram.env
 *.key
 *.pem
 *_key

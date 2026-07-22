@@ -14,6 +14,7 @@
 - **Два выхода на выбор** — свой VPS (sing-box сервер, Reality/Hy2) **или** платная подписка на прокси (VLESS/SS). Переключается в `.env`.
 - **AdGuard Home** — сетевой DNS + блок рекламы/трекеров (по умолчанию включён).
 - **Опционально** — менеджер паролей (Vaultwarden) и файлошара (Samba).
+- **Нотификации в Telegram** — обход упал/поднялся, сервис, диск, коробка онлайн (bash + systemd, лёгкие).
 - **Роутер OpenWRT** получает ровно одну задачу: гнать выбранных клиентов через коробку. Никакого PassWall.
 
 Обзор и принципы — [docs/architecture.md](docs/architecture.md). Маршрутизация и обход — [docs/network.md](docs/network.md). Почему такие решения — [docs/decisions/](docs/decisions/) (ADR).
@@ -45,8 +46,8 @@
 ## Быстрый старт
 
 1. `cp .env.example .env` и подгони: сеть, `EXIT_MODE` (свой VPS или подписка), какие сервисы включить.
-2. Идёшь по рунбукам по порядку: [docs/runbooks/](docs/runbooks/) `00 → 05`.
-   - `00` — что нужно иметь; `01` — Debian на Mac mini; `02` — шлюз обхода; `03` — сервисы; `04` — роутер; `05` — проверка и бэкап.
+2. Идёшь по рунбукам по порядку: [docs/runbooks/](docs/runbooks/) `00 → 06`.
+   - `00` — что нужно иметь; `01` — Debian на Mac mini; `02` — шлюз обхода; `03` — сервисы; `04` — роутер; `05` — проверка и бэкап; `06` — нотификации в Telegram.
    - Свой VPS (если `EXIT_MODE=vps`) — [docs/runbooks/A-own-vps.md](docs/runbooks/A-own-vps.md).
 3. Рунбуки писаны так, чтобы пройти руками (copy-paste) или отдать агенту-исполнителю с подтверждением по шагам.
 
@@ -57,15 +58,15 @@
       network.md        — обход: шлюз на коробке + прокси-сеть на роутере
       hardware.md       — Mac mini 2014, Debian vs Ubuntu, адаптация
       decisions/        — ADR (архитектурные решения)
-      runbooks/         — пошаговые процедуры 00–05 (+ A: свой VPS)
+      runbooks/         — пошаговые процедуры 00–06 (+ A: свой VPS)
     stacks/             — docker-compose сервисов
       singbox-gateway/  — шлюз обхода (ядро проекта)
       adguard/          — DNS + adblock
       vaultwarden/      — пароли (опц.)
       fileshare/        — Samba (опц.)
       vps-egress/       — sing-box сервер для своего VPS (опц.)
-    scripts/            — bootstrap хоста, health-check, хелперы
-    configs/            — заметки по роутеру
+    scripts/            — bootstrap хоста, health-check, ТГ-нотифаер, хелперы
+    configs/            — заметки по роутеру, systemd-юниты нотифаера
     .env.example        — параметры под свою коробку
 
 ## О названии

@@ -1,0 +1,8 @@
+[Unit]
+Description=Outpost health checks -> Telegram
+After=network-online.target docker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/outpost-health.sh

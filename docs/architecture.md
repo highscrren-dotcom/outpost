@@ -46,6 +46,7 @@
 | Vaultwarden | [`stacks/vaultwarden/`](../stacks/vaultwarden/) | опц. | менеджер паролей |
 | Samba | [`stacks/fileshare/`](../stacks/fileshare/) | опц. | файлошара по LAN |
 | VPS egress | [`stacks/vps-egress/`](../stacks/vps-egress/) | опц. | sing-box сервер на своём VPS |
+| ТГ-нотификации | [`scripts/outpost-*`](../scripts/) + [`configs/systemd/`](../configs/systemd/) | вкл | алерты в Telegram (bash + systemd, [ADR-0004](decisions/0004-telegram-notifications-lite.md)) |
 
 ## Ограничения
 
