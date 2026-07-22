@@ -1,0 +1,31 @@
+# secrets & local state — never commit
+.env
+*.key
+*.pem
+*_key
+*.crt
+secrets/
+*.creds
+
+# rendered configs that embed secrets (Hy2 passwords / subscription URLs)
+stacks/singbox-gateway/config.json
+stacks/vps-egress/sing-box.json
+stacks/*/.env
+
+# runtime / data (docker volumes live next to each stack's compose)
+data/
+stacks/adguard/work/
+stacks/adguard/conf/
+stacks/vaultwarden/data/
+stacks/fileshare/data/
+*.sqlite
+*.db
+
+# claude code local
+.claude/settings.local.json
+
+# os / editor
+.DS_Store
+*.swp
+.idea/
+.vscode/
