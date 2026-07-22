@@ -1,0 +1,16 @@
+# sing-box Hysteria2 SERVER on your own VPS (Outpost EXIT_MODE=vps). Gets a TLS cert via
+# ACME for YOUR.DOMAIN and serves Hy2 on udp/443. The rendered sing-box.json holds the
+# password (gitignored). Open 443/udp (and 80/tcp for the ACME challenge) on the VPS firewall.
+# Deployed on the VPS, not the Mac mini — see runbook A.
+services:
+  sing-box:
+    image: ghcr.io/sagernet/sing-box:latest
+    container_name: sing-box-egress
+    restart: unless-stopped
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+    command: ["run", "-c", "/etc/sing-box/config.json"]
+    volumes:
+      - ./sing-box.json:/etc/sing-box/config.json:ro
+      - ./cert:/var/lib/sing-box   # ACME cert cache (persist across restarts)

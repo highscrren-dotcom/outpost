@@ -1,0 +1,54 @@
+{
+  "_comment": "Outpost gateway template. build.sh injects the exit outbound (tag 'exit') per EXIT_MODE at the placeholder line inside 'outbounds'. TUN serves the LAN proxy-network; local-in (127.0.0.1:1080) is forced through the exit for testing/healthcheck. DRAFT: verify sing-box schema keys (tun 'address' vs 'inet4_address') and the geosite rule_set URL against the sing-box version on the real box.",
+  "log": { "level": "warn", "timestamp": true },
+  "dns": {
+    "servers": [
+      { "tag": "remote", "address": "tls://1.1.1.1", "detour": "exit" },
+      { "tag": "local", "address": "127.0.0.1", "detour": "direct" }
+    ],
+    "rules": [
+      { "rule_set": "geosite-ru-blocked", "server": "remote" }
+    ],
+    "final": "local"
+  },
+  "inbounds": [
+    {
+      "type": "tun",
+      "tag": "tun-in",
+      "interface_name": "outpost0",
+      "address": ["172.19.0.1/30"],
+      "auto_route": true,
+      "strict_route": false,
+      "stack": "system"
+    },
+    {
+      "type": "mixed",
+      "tag": "local-in",
+      "listen": "127.0.0.1",
+      "listen_port": 1080
+    }
+  ],
+  "outbounds": [
+    __EXIT_OUTBOUND__
+    { "type": "direct", "tag": "direct" },
+    { "type": "block", "tag": "block" }
+  ],
+  "route": {
+    "rule_set": [
+      {
+        "tag": "geosite-ru-blocked",
+        "type": "remote",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/runetfreedom/russia-blocked-geosite/release/rule-set/geosite-ru-blocked.srs",
+        "download_detour": "exit"
+      }
+    ],
+    "rules": [
+      { "inbound": "local-in", "outbound": "exit" },
+      { "ip_is_private": true, "outbound": "direct" },
+      { "rule_set": "geosite-ru-blocked", "outbound": "exit" }
+    ],
+    "final": "direct",
+    "auto_detect_interface": true
+  }
+}

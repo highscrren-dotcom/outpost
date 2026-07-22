@@ -1,0 +1,22 @@
+# Vaultwarden — LAN-only password manager. Unlike Redoubt's public vault, Outpost keeps it
+# internal by default (no reverse-proxy, no public domain). Signups closed after the first
+# account; TOTP 2FA. /data MUST be part of the backup set (runbook 05).
+#
+# .env next to this file: VW_DOMAIN=http://BOX_IP:8222, VW_SIGNUPS=true|false.
+# VW_SIGNUPS=true ONLY until the owner registers; then set false and `up -d`.
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      - DOMAIN=${VW_DOMAIN:?set VW_DOMAIN in .env (e.g. http://BOX_IP:8222)}
+      - SIGNUPS_ALLOWED=${VW_SIGNUPS:-false}
+      - INVITATIONS_ALLOWED=false
+      # audit trail of login attempts
+      - LOG_FILE=/data/vaultwarden.log
+      - LOG_LEVEL=warn
+    ports:
+      - "8222:80"
+    volumes:
+      - ./data:/data

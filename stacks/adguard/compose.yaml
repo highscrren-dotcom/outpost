@@ -1,0 +1,15 @@
+# AdGuard Home — network DNS + adblock for the "proxy-network" clients.
+# First-run wizard on :3080 (admin UI = 3000 inside), DNS on :53. Point the proxy-network's
+# DNS at BOX_IP (done on the router, runbook 04) — not the whole LAN at once.
+services:
+  adguardhome:
+    image: adguard/adguardhome:v0.107.78
+    container_name: adguardhome
+    restart: unless-stopped
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "3080:3000/tcp"   # first-run setup wizard; keep admin port = 3000 in the wizard
+    volumes:
+      - ./work:/opt/adguardhome/work
+      - ./conf:/opt/adguardhome/conf

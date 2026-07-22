@@ -1,0 +1,28 @@
+{
+  "_comment": "Outpost: sing-box Hysteria2 server on your VPS. Fill YOUR.DOMAIN + email; build.sh renders the password from .env into sing-box.json (gitignored). Reality/xray as a 2nd transport is optional (see Redoubt). disable_tls_alpn_challenge=true => ACME uses the HTTP-01 challenge, so keep 80/tcp open.",
+  "log": { "level": "warn", "timestamp": true },
+  "inbounds": [
+    {
+      "type": "hysteria2",
+      "tag": "hy2-in",
+      "listen": "::",
+      "listen_port": 443,
+      "users": [
+        { "password": "__HY2_PASSWORD__" }
+      ],
+      "tls": {
+        "enabled": true,
+        "server_name": "YOUR.DOMAIN",
+        "alpn": ["h3"],
+        "acme": {
+          "domain": ["YOUR.DOMAIN"],
+          "email": "you@example.com",
+          "disable_tls_alpn_challenge": true
+        }
+      }
+    }
+  ],
+  "outbounds": [
+    { "type": "direct", "tag": "direct" }
+  ]
+}

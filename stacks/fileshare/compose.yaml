@@ -1,0 +1,15 @@
+# Simple Samba share over LAN (optional). Starting point — adjust user/paths to taste.
+# Host networking so SMB (139/445) is reachable on the LAN. Data lives in ./data.
+# Credentials come from .env next to this file (gitignored).
+services:
+  samba:
+    image: dperson/samba:latest
+    container_name: samba
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      - TZ=${TIMEZONE:-Etc/UTC}
+    # -u "user;password"  -s "share;/path;browsable;readonly;guest;users"
+    command: -u "${SMB_USER};${SMB_PASSWORD}" -s "share;/share;yes;no;no;${SMB_USER}" -p
+    volumes:
+      - ./data:/share
