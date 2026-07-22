@@ -1,5 +1,5 @@
 #!/bin/sh
-# Outpost host bootstrap for Debian 12 (also works on Ubuntu 24.04). Idempotent.
+# Outpost host bootstrap for Debian 13 (also works on Ubuntu 24.04). Idempotent.
 # Installs Docker CE + compose plugin, enables IP forwarding (needed for the gateway),
 # sets timezone, unattended-upgrades, and a conservative ufw. Run ON THE BOX as root/sudo.
 set -eu
@@ -46,6 +46,24 @@ sysctl --system >/dev/null
 
 echo "== unattended-upgrades =="
 dpkg-reconfigure -f noninteractive unattended-upgrades || true
+
+echo "== auto power-on after AC power loss =="
+# Apple firmware re-arms "stay off after power loss" on every boot; a oneshot unit
+# clears the bit each boot (see configs/systemd/outpost-autopoweron.service).
+product=$(cat /sys/class/dmi/id/product_name 2>/dev/null || echo unknown)
+case "$product" in
+  Macmini*)
+    apt-get install -y -qq pciutils
+    install -m 0644 "$here/../configs/systemd/outpost-autopoweron.service" \
+      /etc/systemd/system/outpost-autopoweron.service
+    systemctl daemon-reload
+    systemctl enable --now outpost-autopoweron.service
+    echo "  enabled: box powers on when AC returns (GEN_PMCON_3=$(setpci -s 00:1f.0 0xa4.b))"
+    ;;
+  *)
+    echo "  skipped ($product is not a Mac mini) — set BIOS 'Restore on AC Power Loss' instead"
+    ;;
+esac
 
 echo "== ufw (allow ssh + LAN services; forwarding ON for the gateway) =="
 # The box forwards LAN client traffic through sing-box -> ufw must allow forwarding.

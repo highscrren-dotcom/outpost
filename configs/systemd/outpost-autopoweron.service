@@ -1,0 +1,17 @@
+# Auto power-on after AC power loss for Intel Mac mini (tested: Macmini7,1, 2014).
+# Apple firmware re-arms AFTERG3_EN (bit 0 of GEN_PMCON_3, offset 0xA4 on the LPC
+# bridge 00:1f.0) on every boot, meaning "stay off after power loss". Clearing the
+# bit makes the box power back on as soon as AC power returns, so it must run on
+# every boot. Installed by scripts/host-bootstrap.sh on Macs only — the register
+# offset is chipset-specific; regular PCs use the BIOS "Restore on AC Power Loss".
+[Unit]
+Description=Outpost: power the box back on after AC power loss (clear AFTERG3_EN)
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+# "=0:1" is a masked write: only bit 0 is touched, the rest keeps firmware values
+ExecStart=/bin/sh -c 'exec setpci -s 00:1f.0 0xa4.b=0:1'
+
+[Install]
+WantedBy=multi-user.target

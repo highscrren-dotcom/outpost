@@ -23,7 +23,9 @@
    sshd проверить, что вход по ключу уже работает (иначе лок-аут). Рестарт sshd.
 6. **Bootstrap.** Прогнать [`scripts/host-bootstrap.sh`](../../scripts/host-bootstrap.sh):
    обновление, Docker CE + compose-plugin из официального репо Docker, timezone (`TIMEZONE`),
-   `unattended-upgrades`, базовый `ufw` (только LAN + ssh). Скрипт идемпотентен.
+   `unattended-upgrades`, базовый `ufw` (только LAN + ssh), автовключение после сбоя питания
+   (на Mac mini — юнит `outpost-autopoweron.service`, см. [hardware.md](../hardware.md)).
+   Скрипт идемпотентен.
 
 > Черновик: точные пункты установщика Debian и харденинга sshd финализируем на реальной коробке
 > (рунбук исполняется руками с монитором под рукой).
@@ -35,9 +37,13 @@
 - [ ] `docker compose version` показывает v2.
 - [ ] `timedatectl` — верная зона (`TIMEZONE`).
 - [ ] `ufw status` — открыты только нужные порты в пределах LAN.
+- [ ] Тест питания: выдернуть кабель питания из коробки, воткнуть обратно —
+      включается сама, без кнопки (`systemctl status outpost-autopoweron` — active/exited).
 
 ## Откат
 
 - Внеполосный доступ — **монитор+клавиатура на самом Mac mini** (ssh может отвалиться).
 - Сломал sshd → чинить с консоли коробки, вернуть `sshd_config`, рестарт.
 - Совсем сломал ОС → переустановка с флешки (данных ещё нет).
+- Автовключение не нужно → `systemctl disable --now outpost-autopoweron` (со следующей
+  загрузки прошивка вернёт заводское «оставаться выключенным»).
