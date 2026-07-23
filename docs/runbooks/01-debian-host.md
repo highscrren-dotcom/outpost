@@ -50,23 +50,53 @@
    - `ping debian.org` может «не работать» при живом DNS: имя резолвится в AAAA, а глобального
      IPv6 нет — проверять `ping -4`.
    - Имя интерфейса на Mac mini 2014 — `enp3s0f0` (узнать своё: `ip -br a`).
+   - Коробка «пропала» с управляющей машины при живом линке: если на управляющей машине
+     крутится **TUN-прокси** (V2rayN, sing-box tun и т.п.), трафик до коробки может уходить
+     в туннель или блэкхолиться. Проверять `ip route get BOX_IP` (маршрут должен смотреть в
+     LAN-интерфейс) и `ip neigh`; на время отладки TUN проще выключить.
 4. **Пользователь и sudo.** Обычный пользователь + `sudo` (даётся сам, если пароль root в
    мастере оставили пустым); root-логин по ssh позже закроем. Если серверные шаги исполняет
    агент — владелец **один раз сам** выдаёт sudo без пароля:
    `echo "ПОЛЬЗОВАТЕЛЬ ALL=(ALL) NOPASSWD:ALL" | sudo tee /etc/sudoers.d/010-ПОЛЬЗОВАТЕЛЬ`
    и `sudo chmod 440 /etc/sudoers.d/010-ПОЛЬЗОВАТЕЛЬ`. Пароль, написанный агенту в чат,
    считать засвеченным — после установки сменить (`passwd`).
-5. **SSH по ключу + харденинг.** Скопировать свой публичный ключ (`ssh-copy-id`), затем в
-   `/etc/ssh/sshd_config`: `PasswordAuthentication no`, `PermitRootLogin no`. **До** рестарта
-   sshd проверить, что вход по ключу уже работает (иначе лок-аут). Рестарт sshd.
-6. **Bootstrap.** Прогнать [`scripts/host-bootstrap.sh`](../../scripts/host-bootstrap.sh):
-   обновление, Docker CE + compose-plugin из официального репо Docker, timezone (`TIMEZONE`),
-   `unattended-upgrades`, базовый `ufw` (только LAN + ssh), автовключение после сбоя питания
-   (на Mac mini — юнит `outpost-autopoweron.service`, см. [hardware.md](../hardware.md)).
-   Скрипт идемпотентен.
+5. **SSH по ключу + харденинг.** Скопировать свой публичный ключ (`ssh-copy-id` с той машины,
+   с которой будешь ходить) и **проверить вход по ключу** (иначе лок-аут). Затем drop-in,
+   основной конфиг не трогаем:
 
-> Шаги 1–4 прогнаны на реальной коробке (июль 2026). Харденинг sshd и bootstrap финализируем
-> по факту следующего прогона.
+   ```sh
+   sudo tee /etc/ssh/sshd_config.d/10-outpost.conf >/dev/null <<'CONF'
+   # Outpost hardening: key-only auth, no root over ssh
+   PasswordAuthentication no
+   PermitRootLogin no
+   KbdInteractiveAuthentication no
+   CONF
+   sudo sshd -t && sudo systemctl restart ssh   # validate config BEFORE restart
+   ```
+
+   Проверка с управляющей машины: по ключу пускает; попытка по паролю
+   (`ssh -o PubkeyAuthentication=no -o PreferredAuthentications=password -o BatchMode=yes ...`)
+   и под root дают `Permission denied (publickey)` — пароль сервером больше не предлагается.
+6. **Bootstrap.** Закинуть репозиторий на коробку и прогнать
+   [`scripts/host-bootstrap.sh`](../../scripts/host-bootstrap.sh):
+
+   ```sh
+   # first sync: fresh netinst has no rsync -> tar pipe (bootstrap installs rsync for later)
+   tar -C /путь/к/outpost --exclude=.git -cf - . | ssh user@BOX_IP 'mkdir -p outpost && tar -C outpost -xf -'
+   ssh user@BOX_IP 'sudo sh outpost/scripts/host-bootstrap.sh'
+   ```
+
+   Ставит: обновления, Docker CE + compose-plugin из официального репо Docker, timezone
+   (`TIMEZONE`), `unattended-upgrades`, базовый `ufw` (только LAN + ssh), автовключение после
+   сбоя питания (на Mac mini — юнит `outpost-autopoweron.service`, в логе должно быть
+   `GEN_PMCON_3=08` — чётное значение = бит «оставаться выключенным» снят,
+   см. [hardware.md](../hardware.md)). Скрипт идемпотентен.
+   - Квирк: ssh пробрасывает локаль управляющей машины (`LC_*`), а на netinst-коробке из
+     локалей только en_US — apt шумит perl-ворнингами. Лечение: раскомментировать
+     `ru_RU.UTF-8 UTF-8` в `/etc/locale.gen` и `sudo locale-gen`.
+
+> Рунбук прогнан на реальной коробке целиком (июль 2026). Из «Проверки» физически остаётся
+> только тест питания.
 
 ## Проверка
 
