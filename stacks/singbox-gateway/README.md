@@ -38,7 +38,10 @@ docker compose up -d
 
 - `local-in` (127.0.0.1:1080, mixed) — **всегда через exit**: для healthcheck и ручного теста
   (`curl -x socks5h://127.0.0.1:1080 https://api.ipify.org` → должен вернуть IP exit).
-- `tun-in` — трафик «прокси-сети»: приватные сети и российское → direct; `geosite:ru-blocked` → exit.
+- `tproxy-in` (0.0.0.0:7895) — трафик «прокси-сети», заворачивается плюмингом
+  [`scripts/gateway-tproxy.sh`](../../scripts/gateway-tproxy.sh): приватные сети → direct;
+  `geosite:ru-blocked` → exit; **только транзит, не свой трафик коробки** (см.
+  [ADR-0008](../../docs/decisions/0008-lan-capture-via-tproxy-not-tun.md)).
 - `final: direct` — неизвестное идёт напрямую (fail-open: упал exit — соединения не виснут).
 
 ## Проверка

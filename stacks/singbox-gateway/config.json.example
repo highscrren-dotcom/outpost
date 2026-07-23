@@ -12,13 +12,10 @@
   },
   "inbounds": [
     {
-      "type": "tun",
-      "tag": "tun-in",
-      "interface_name": "outpost0",
-      "address": ["172.19.0.1/30"],
-      "auto_route": true,
-      "strict_route": false,
-      "stack": "system"
+      "type": "tproxy",
+      "tag": "tproxy-in",
+      "listen": "0.0.0.0",
+      "listen_port": 7895
     },
     {
       "type": "mixed",
@@ -47,6 +44,7 @@
       }
     ],
     "rules": [
+      { "action": "sniff" },
       { "inbound": "local-in", "outbound": "exit" },
       { "ip_is_private": true, "outbound": "direct" },
       { "rule_set": "geosite-ru-blocked", "outbound": "exit" }
