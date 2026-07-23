@@ -16,7 +16,7 @@ export DEBIAN_FRONTEND=noninteractive
 echo "== apt update/upgrade =="
 apt-get update -qq
 apt-get upgrade -y -qq
-apt-get install -y -qq ca-certificates curl gnupg ufw unattended-upgrades
+apt-get install -y -qq ca-certificates curl gnupg ufw unattended-upgrades rsync
 
 echo "== timezone: $TIMEZONE =="
 timedatectl set-timezone "$TIMEZONE" || true
