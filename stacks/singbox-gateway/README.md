@@ -51,9 +51,10 @@ curl -x socks5h://127.0.0.1:1080 https://api.ipify.org   # IP exit
 
 ## Статус (коробка №1, 23.07.2026)
 
-Проверено вживую на `v1.14.0-lx.15`: провайдерская VLESS/Reality/xhttp-ссылка поднялась,
-socks-тест дал немецкий exit-IP. Конфиг доведён под sing-box 1.14 (типизированный DNS,
-`default_domain_resolver`, актуальный URL rule-set). Квирки — в [рунбуке 02](../../docs/runbooks/02-proxy-gateway.md).
+Проверено вживую на `v1.14.0-lx.15` на **двух протоколах**: VLESS/Reality/xhttp → немецкий
+exit, AmneziaWG (endpoint) → финский exit. Переключение — сменой выхода в `./.env`
+(`ENDPOINT_JSON` в приоритете над `OUTBOUND_JSON`). Конфиг доведён под sing-box 1.14
+(типизированный DNS, `default_domain_resolver`, актуальный URL rule-set, `download_detour: direct`). Квирки — в [рунбуке 02](../../docs/runbooks/02-proxy-gateway.md).
 
 Открыто (рунбук 04): TUN `auto_route` сейчас перехватывает и собственный трафик коробки
 (прямой TCP коробки виснет). Раздачу в LAN и капчур только форвардируемого трафика

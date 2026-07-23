@@ -10,10 +10,11 @@ RUN apk add --no-cache git build-base
 WORKDIR /src
 RUN git clone --depth 1 --branch "${LX_TAG}" --recurse-submodules \
       https://github.com/Leadaxe/sing-box-lx.git .
-# with_xhttp + with_awg are the fork's transports; the rest are the standard client tags
-# (gvisor TUN stack, QUIC for Hy2/TUIC, uTLS for Reality fingerprints, clash api for later UI).
+# with_xhttp + with_awg are the fork's transports; with_wireguard is the base for AmneziaWG
+# endpoints; the rest are the standard client tags (gvisor TUN stack, QUIC for Hy2/TUIC, uTLS
+# for Reality fingerprints, clash api for later UI).
 RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w" \
-      -tags "with_gvisor,with_quic,with_utls,with_clash_api,with_xhttp,with_awg" \
+      -tags "with_gvisor,with_quic,with_utls,with_clash_api,with_wireguard,with_xhttp,with_awg" \
       -o /out/sing-box ./cmd/sing-box \
   && /out/sing-box version
 

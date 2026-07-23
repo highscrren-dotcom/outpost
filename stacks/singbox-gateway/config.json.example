@@ -27,6 +27,9 @@
       "listen_port": 1080
     }
   ],
+  "endpoints": [
+    __EXIT_ENDPOINT__
+  ],
   "outbounds": [
     __EXIT_OUTBOUND__
     { "type": "direct", "tag": "direct" },
@@ -40,7 +43,7 @@
         "type": "remote",
         "format": "binary",
         "url": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/sing-box/rule-set-geosite/geosite-ru-blocked.srs",
-        "download_detour": "exit"
+        "download_detour": "direct"
       }
     ],
     "rules": [
