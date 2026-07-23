@@ -1,5 +1,5 @@
 {
-  "_comment": "Outpost gateway template. build.sh injects the exit outbound (tag 'exit') per EXIT_MODE at the placeholder line inside 'outbounds'. TUN serves the LAN proxy-network; local-in (127.0.0.1:1080) is forced through the exit for testing/healthcheck. DRAFT: verify sing-box schema keys (tun 'address' vs 'inet4_address') and the geosite rule_set URL against the sing-box version on the real box.",
+  "_comment": "Outpost gateway template (sing-box-lx core, see ADR-0007). build.sh injects the exit outbound (tag 'exit') per EXIT_MODE at the placeholder line inside 'outbounds'. The exit can be VLESS/Reality/xhttp, Hysteria2 or AmneziaWG — schema is stock sing-box plus the fork's xhttp/awg transports. TUN serves the LAN proxy-network; local-in (127.0.0.1:1080) is forced through the exit for testing/healthcheck.",
   "log": { "level": "warn", "timestamp": true },
   "dns": {
     "servers": [

@@ -1,14 +1,22 @@
-# Outpost gateway: sing-box on the Mac mini in TUN mode. Decides direct vs proxied per
+# Outpost gateway: sing-box-lx on the Mac mini in TUN mode. Decides direct vs proxied per
 # ruleset (geosite:ru-blocked -> exit), holds the tunnel to the exit (own VPS / subscription).
 # Runs on the host network so its TUN auto_route can serve the LAN "proxy-network".
 # The real config.json (Hy2 password / subscription outbound) is rendered by build.sh and
 # is gitignored. This file is safe to commit.
 #
+# Core is the sing-box-lx fork built from source (xhttp + AmneziaWG) — see ADR-0007 and
+# Dockerfile. LX_TAG here MUST match the Dockerfile's ARG (single upgrade point).
+#
 # Host prerequisite: net.ipv4.ip_forward=1 (set by scripts/host-bootstrap.sh) so routed
 # LAN clients can egress through the box.
 services:
   singbox-gateway:
-    image: ghcr.io/sagernet/sing-box:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        LX_TAG: v1.14.0-lx.15
+    image: outpost/singbox-lx:v1.14.0-lx.15
     container_name: singbox-gateway
     restart: unless-stopped
     network_mode: host

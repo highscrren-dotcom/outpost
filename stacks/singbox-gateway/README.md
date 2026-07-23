@@ -1,15 +1,20 @@
 # singbox-gateway — шлюз обхода на коробке
 
-Ядро «Форпоста». sing-box в TUN-режиме на Mac mini: решает direct/proxied по ruleset
+Ядро «Форпоста». sing-box-lx в TUN-режиме на Mac mini: решает direct/proxied по ruleset
 (`geosite:ru-blocked` → exit, остальное → напрямую) и держит туннель к exit. Раздаёт обход
 «прокси-сети» LAN (см. [network.md](../../docs/network.md)). Разворачивается по
 [рунбуку 02](../../docs/runbooks/02-proxy-gateway.md).
 
+Ядро — форк **[sing-box-lx](https://github.com/Leadaxe/sing-box-lx)** (sing-box + `xhttp` +
+AmneziaWG), собирается из исходников на пиннутом теге — см. [ADR-0007](../../docs/decisions/0007-gateway-core-singbox-lx-fork.md).
+Готового образа нет; «обновить ядро» = поднять `LX_TAG` и пересобрать образ.
+
 ## Файлы
 
-- `compose.yaml` — контейнер sing-box (host-сеть, `NET_ADMIN`, `/dev/net/tun`). Безопасен для git.
+- `Dockerfile` — сборка sing-box-lx из исходников (пиннутый `LX_TAG`). Безопасен для git.
+- `compose.yaml` — контейнер (host-сеть, `NET_ADMIN`, `/dev/net/tun`), `build:` из Dockerfile. Безопасен для git.
 - `config.json.example` — шаблон конфига с плейсхолдером `__EXIT_OUTBOUND__`.
-- `.env.example` — секреты (Hy2-пароль / подписка). Копируется в `.env` (в `.gitignore`).
+- `.env.example` — секреты (Hy2-пароль / подписка / готовый outbound). Копируется в `.env` (в `.gitignore`).
 - `build.sh` — рендерит `config.json` из шаблона под `EXIT_MODE`. Отрендеренный файл — в `.gitignore`.
 
 ## Развёртывание
@@ -24,9 +29,10 @@ docker compose up -d
 
 - **`vps`** — `build.sh` соберёт Hysteria2-outbound из `VPS_HOST`/`VPS_HY2_PORT` (корневой `.env`)
   и `VPS_HY2_PASSWORD` (`./.env`). Сервер поднимается по [рунбуку A](../../docs/runbooks/A-own-vps.md).
-- **`subscription`** — *черновик*: превращение VLESS/SS-подписки в sing-box outbound зависит от
-  провайдера. Пока: вставить готовый outbound (с `"tag":"exit"`) в `OUTBOUND_JSON` в `./.env`.
-  Многие провайдеры отдают готовый sing-box/clash конфиг, либо используется конвертер (subconverter).
+- **`subscription`** — вставить готовый outbound (с `"tag":"exit"`) в `OUTBOUND_JSON` в `./.env`.
+  Поддержаны любые протоколы ядра, включая VLESS/Reality поверх **xhttp** («VK»-маскировка) и
+  AmneziaWG. Разбор `vless://`-ссылки в outbound переедет в веб-панель (роадмап); маппинг полей
+  ссылки — в `.env.example`.
 
 ## Логика маршрутизации
 
