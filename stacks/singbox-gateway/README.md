@@ -49,8 +49,12 @@ docker compose logs --tail=50
 curl -x socks5h://127.0.0.1:1080 https://api.ipify.org   # IP exit
 ```
 
-## Черновик — доводится на реальной коробке
+## Статус (коробка №1, 23.07.2026)
 
-- Ключи схемы sing-box (`tun.address` vs `inet4_address`, формат rule_set) сверить с версией образа.
-- URL geosite-`.srs` (runetfreedom) проверить — при недоступности взять актуальный релиз.
-- Механизм «прокси-сети» на роутере (TUN auto_route vs tproxy) финалить с рунбуком 04.
+Проверено вживую на `v1.14.0-lx.15`: провайдерская VLESS/Reality/xhttp-ссылка поднялась,
+socks-тест дал немецкий exit-IP. Конфиг доведён под sing-box 1.14 (типизированный DNS,
+`default_domain_resolver`, актуальный URL rule-set). Квирки — в [рунбуке 02](../../docs/runbooks/02-proxy-gateway.md).
+
+Открыто (рунбук 04): TUN `auto_route` сейчас перехватывает и собственный трафик коробки
+(прямой TCP коробки виснет). Раздачу в LAN и капчур только форвардируемого трафика
+(tproxy / route-правила) финалим там. До этого шлюз держим опущенным (`docker compose down`).

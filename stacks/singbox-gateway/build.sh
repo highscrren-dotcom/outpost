@@ -16,8 +16,10 @@ out="$here/config.json"
 [ -f "$tmpl" ] || { echo "missing $tmpl" >&2; exit 1; }
 [ -f "$stack_env" ] || { echo "missing $stack_env — run: cp .env.example .env and fill secrets" >&2; exit 1; }
 
-# read a KEY's raw value (everything after the first '='); empty if file/key absent
-getval() { [ -f "$1" ] && sed -n "s/^$2=//p" "$1" | head -n1 || true; }
+# read a KEY's value (everything after the first '='); strips a trailing " # inline comment"
+# (comment must be whitespace-preceded, so a '#' inside a pasted secret/JSON is kept) and
+# trims trailing spaces. Empty if file/key absent.
+getval() { [ -f "$1" ] && sed -n "s/^$2=//p" "$1" | head -n1 | sed 's/[[:space:]]\{1,\}#.*$//; s/[[:space:]]*$//' || true; }
 
 EXIT_MODE=$(getval "$root_env" EXIT_MODE); EXIT_MODE="${EXIT_MODE:-subscription}"
 

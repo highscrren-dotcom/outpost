@@ -1,10 +1,9 @@
 {
-  "_comment": "Outpost gateway template (sing-box-lx core, see ADR-0007). build.sh injects the exit outbound (tag 'exit') per EXIT_MODE at the placeholder line inside 'outbounds'. The exit can be VLESS/Reality/xhttp, Hysteria2 or AmneziaWG — schema is stock sing-box plus the fork's xhttp/awg transports. TUN serves the LAN proxy-network; local-in (127.0.0.1:1080) is forced through the exit for testing/healthcheck.",
   "log": { "level": "warn", "timestamp": true },
   "dns": {
     "servers": [
-      { "tag": "remote", "address": "tls://1.1.1.1", "detour": "exit" },
-      { "tag": "local", "address": "127.0.0.1", "detour": "direct" }
+      { "type": "tls", "tag": "remote", "server": "1.1.1.1", "detour": "exit" },
+      { "type": "local", "tag": "local" }
     ],
     "rules": [
       { "rule_set": "geosite-ru-blocked", "server": "remote" }
@@ -34,12 +33,13 @@
     { "type": "block", "tag": "block" }
   ],
   "route": {
+    "default_domain_resolver": { "server": "local" },
     "rule_set": [
       {
         "tag": "geosite-ru-blocked",
         "type": "remote",
         "format": "binary",
-        "url": "https://raw.githubusercontent.com/runetfreedom/russia-blocked-geosite/release/rule-set/geosite-ru-blocked.srs",
+        "url": "https://raw.githubusercontent.com/runetfreedom/russia-v2ray-rules-dat/release/sing-box/rule-set-geosite/geosite-ru-blocked.srs",
         "download_detour": "exit"
       }
     ],
